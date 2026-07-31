@@ -538,7 +538,7 @@ El funcionamiento completo del Pipeline será presentado mediante un video expli
 
 ### Enlace del video
 
-> AGREGAR LINK DEL VIDEO
+> https://www.youtube.com/watch?v=wO81X2vdECk
 
 ---
 
