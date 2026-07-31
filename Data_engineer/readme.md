@@ -509,6 +509,12 @@ Permite realizar análisis geográficos como:
 
 ---
 
+## ⭐ Star Schema
+
+El Data Warehouse fue diseñado utilizando un modelo dimensional tipo estrella. La tabla de hechos `fact_taxi_trips` almacena las métricas principales del negocio, mientras que las dimensiones proporcionan el contexto necesario para realizar análisis eficientes.
+
+![Star Schema](/images/diag_star.png)
+
 ## Publicación en Render
 
 Finalmente, la base de datos PostgreSQL fue desplegada utilizando Render.
@@ -522,7 +528,7 @@ Esto permite:
 
 ### URL de conexión pública
 
-> AGREGAR URL DE RENDER
+> Para las credenciales contartarme por linkedin. GRACIAS
 
 ---
 
@@ -546,8 +552,9 @@ El funcionamiento completo del Pipeline será presentado mediante un video expli
 * Psycopg2
 * Jupyter Notebook
 * Render
-* PyArrow
+* Fastparquet
 * Git y GitHub
+* Ipykernel
 
 ---
 
