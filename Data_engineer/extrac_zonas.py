@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 def cargar_dimension_ubicaciones():
     # Cargamos variables de entorno desde el archivo .env
-    load_dotenv(dotenv_path=".env", override=True)
+    load_dotenv()
 
     # URL del catálogo oficial de zonas de la NYC TLC
     url_zones = "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
@@ -58,6 +58,3 @@ def cargar_dimension_ubicaciones():
         # Liberar el motor de base de datos de la memoria
         engine.dispose()
         print("🔒 Conexiones cerradas correctamente.")
-
-if __name__ == "__main__":
-    cargar_dimension_ubicaciones()
