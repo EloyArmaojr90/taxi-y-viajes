@@ -3,8 +3,8 @@ import pandas as pd
 from sqlalchemy import create_engine
 from dotenv import load_dotenv
 
-def cargar_dimension_ubicaciones():
-    # Cargamos variables de entorno desde el archivo .env
+def load_dim_ubications():
+    # Cargamo s variables de entorno desde el archivo .env
     load_dotenv()
 
     # URL del catálogo oficial de zonas de la NYC TLC
