@@ -1,27 +1,40 @@
 import os
 import urllib.request
 import config
-from config import get_connection
-from dotenv import load_dotenv
+import pandas as pd
 
-def download_parquet(year: int, month: int) -> str:
+def extra_dim_ubications():
+    # Cargamos variables de entorno desde el archivo .env
+
+    # URL del catálogo oficial de zonas de la NYC TLC
+    url_zones = "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
+
+    print("Descargando catálogo de zonas de NYC...")
+    df_zones = pd.read_csv(url_zones)
+
+    # Renombramos columnas para la tabla dw.dim_location
+    df_zones = df_zones.rename(columns={
+        'LocationID': 'location_id',
+        'Borough': 'borough',
+        'Zone': 'zone_name',
+        'service_zone': 'service_zone'
+    })
+
+    return df_zones
+
+def download_parquet(year: int, month: int, conn) -> str:
     # verifica que el mes esté en el rango válido
     if month < 1 or month > 12:
         print(f"⚠️ Mes inválido: {month}. Debe estar entre 1 y 12.")
         return None
     else:
-        #Verificamos que esta fecha no este dentro de la base de datos, para no volver a procesarla y ademas vemos si el archivo ya existe en el disco local
-        load_dotenv()
+        # Verificamos que esta fecha no esté dentro de la base de datos, para no volver a procesarla y además vemos si el archivo ya existe en el disco local
         schema = os.getenv("SCHEMA_TARGET")
         
-        conn = get_connection()
         cursor = conn.cursor()
-        
         cursor.execute(f"SELECT EXISTS(SELECT 1 FROM {schema}.processed_periods WHERE year = {year} AND month = {month})")
         date_exists = cursor.fetchone()[0]
-        
         cursor.close()
-        conn.close()
         
         month_str = f"{month:02d}"
         file_path = f"yellow_tripdata_{year}_{month_str}.parquet"
