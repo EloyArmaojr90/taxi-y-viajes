@@ -1,4 +1,4 @@
-# Proyecto Taxi y Viajes
+# End-to-End Taxi Trips Data Pipeline & Data Warehouse
 
 Este repositorio contiene un proyecto de Data Engineering orientado a analizar y preparar datos de taxis amarillos de Nueva York para convertirlos en información útil para análisis y reporting.
 
